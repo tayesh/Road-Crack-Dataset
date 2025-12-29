@@ -1,0 +1,33 @@
+graph TD
+    A[Frontend (Browser)] --> B(Capture Video & GPS)
+    B --> C{WebSocket Connection}
+    C --> D[Backend Server (FastAPI)]
+    D --> E[Save Video Chunks]
+    D --> F[Save Metadata (JSON)]
+
+    subgraph Storage
+        E --> G(Uploads Directory)
+        F --> H(Metadata Directory)
+    end
+
+    I[Assembly Script (Python)] --> J{Read from Storage}
+    J --> G
+    J --> H
+
+    K[mkvmerge] --> L[Combine Video Chunks]
+    J --> K
+    L --> M[Temporary Merged Video]
+
+    N[SRT Generator] --> O[Create Subtitle File]
+    J --> N
+    O --> P[Temporary SRT File]
+
+    Q[ffmpeg] --> R[Merge Video + Subtitles]
+    M --> Q
+    P --> Q
+    R --> S[Final MKV File]
+
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style D fill:#bbf,stroke:#333,stroke-width:2px
+    style I fill:#fdf,stroke:#333,stroke-width:2px
+    style S fill:#bfb,stroke:#333,stroke-width:2px
