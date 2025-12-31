@@ -1,0 +1,39 @@
+{
+  "user_id": "d5041739-f268-4c15-944c-8ef8eab34b21",
+  "gps_data": [
+    {
+      "timestamp": 1767176627492,
+      "gps": {
+        "lat": 23.8586311,
+        "lon": 90.2597089,
+        "accuracy": 100,
+        "speed": null,
+        "heading": null
+      }
+    },
+    {
+      "timestamp": 1767176628498,
+      "gps": {
+        "lat": 23.8586311,
+        "lon": 90.2597089,
+        "accuracy": 100,
+        "speed": null,
+        "heading": null
+      }
+    },
+    {
+      "timestamp": 1767176629543,
+      "gps": {
+        "lat": 23.858652,
+        "lon": 90.259713,
+        "accuracy": 13.550000190734863,
+        "speed": null,
+        "heading": null
+      }
+    },
+    {
+      "timestamp": 1767176630242,
+      "gps": null
+    }
+  ]
+}
